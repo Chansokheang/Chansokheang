@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id          String          @id @default(uuid())
+  title       String
+  author      String
+  isbn        String?         @unique
+  category    String
+  language    String
+  publisher   String?
+  publishYear Int
+  pages       Int?
+  format      String
+  tags        Json
+  tagsText    String          @default("")
+  description String?
+  coverImage  String?
+  status      String
+  rating      Int?
+  notes       String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  lendings    LendingRecord[]
+
+  @@index([title])
+  @@index([isbn])
+  @@index([tagsText])
+}
+
+model Borrower {
+  id        String          @id @default(uuid())
+  name      String
+  email     String?
+  phone     String?
+  notes     String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  lendings  LendingRecord[]
+}
+
+model LendingRecord {
+  id         String    @id @default(uuid())
+  bookId     String
+  borrowerId String
+  borrowedAt DateTime
+  dueAt      DateTime
+  returnedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  book     Book     @relation(fields: [bookId], references: [id])
+  borrower Borrower @relation(fields: [borrowerId], references: [id])
+
+  @@index([bookId, borrowerId])
+  @@index([dueAt])
+}
