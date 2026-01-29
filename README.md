@@ -1,32 +1,66 @@
-## Hi there 👋
+# Book Management System
 
-<!--
-**Chansokheang/Chansokheang** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+A full-stack, modern Book Management System for cataloging personal/library collections, tracking lending, and surfacing analytics.
 
-Here are some ideas to get you started:
+## Architecture overview
+- **Frontend:** React + TypeScript (Vite) with TailwindCSS, React Query, and Zustand for UI state.
+- **Backend:** Node.js + Express (TypeScript) with Prisma + SQLite.
+- **Shared schemas:** Zod schemas in `/shared` reused by frontend and backend.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Project structure
+```
+.
+├── backend
+│   ├── prisma
+│   └── src
+├── frontend
+│   ├── src
+│   └── public
+└── shared
+    └── schemas
+```
 
-<h1 align="center">Hi 👋, I'm Chan Sokheang</h1>
-<h3 align="center">A passionate AI/ML developer from Cambodian.</h3>
+## Setup
 
-- 📫 How to reach me **heangs770@gmail.com**
+### 1) Backend
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run prisma:generate
+npm run prisma:migrate
+npm run seed
+npm run dev
+```
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://www.youtube.com/c/sokheang chan" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg" alt="sokheang chan" height="30" width="40" /></a>
-</p>
+### 2) Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
+> The frontend expects the backend at `http://localhost:4000`. You can override with `VITE_API_URL`.
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=chansokheang&show_icons=true&locale=en" alt="chansokheang" /></p>
+## API Overview
+- `GET /api/books?query=&status=&category=&page=&limit=&sort=`
+- `POST /api/books`
+- `GET /api/books/:id`
+- `PATCH /api/books/:id`
+- `DELETE /api/books/:id`
+- `GET /api/borrowers`
+- `POST /api/borrowers`
+- `POST /api/lending/borrow`
+- `POST /api/lending/return`
+- `GET /api/lending?active=true|false`
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=chansokheang&" alt="chansokheang" /></p>
+## Prisma migration
+```bash
+cd backend
+npm run prisma:migrate
+```
 
+## Screenshots
+- Dashboard: _add screenshot_
+- Books: _add screenshot_
+- Lending: _add screenshot_

@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900;
+}
+
+.dark body {
+  @apply bg-ink-900 text-ink-50;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+.card {
+  @apply rounded-2xl bg-white shadow-card border border-ink-100;
+}
+
+.dark .card {
+  @apply bg-ink-800 border-ink-700;
+}
